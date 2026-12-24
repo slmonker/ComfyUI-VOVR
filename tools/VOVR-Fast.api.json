@@ -1,0 +1,145 @@
+{
+  "1": {
+    "class_type": "LoadVideo",
+    "inputs": {
+      "file": "VOVR_demo_9frames.mp4"
+    }
+  },
+  "2": {
+    "class_type": "GetVideoComponents",
+    "inputs": {
+      "video": [
+        "1",
+        0
+      ]
+    }
+  },
+  "3": {
+    "class_type": "VOVRResize",
+    "inputs": {
+      "images": [
+        "2",
+        0
+      ],
+      "scale": 2
+    }
+  },
+  "4": {
+    "class_type": "VOVREncoderLoader",
+    "inputs": {
+      "model_name": "VOVR\\tae_bi_ema.safetensors"
+    }
+  },
+  "5": {
+    "class_type": "VOVREncode",
+    "inputs": {
+      "encoder": [
+        "4",
+        0
+      ],
+      "images": [
+        "3",
+        0
+      ]
+    }
+  },
+  "6": {
+    "class_type": "VOVRVisionLoader",
+    "inputs": {
+      "model_name": "VOVR\\dinov2_vitb14.safetensors"
+    }
+  },
+  "7": {
+    "class_type": "VOVRConditioning",
+    "inputs": {
+      "vision": [
+        "6",
+        0
+      ],
+      "images": [
+        "3",
+        0
+      ],
+      "tile_size": 512,
+      "tile_overlap": 128,
+      "batch_size": 4
+    }
+  },
+  "8": {
+    "class_type": "VOVRModelLoader",
+    "inputs": {
+      "model_name": "VOVR\\vovr_dit_g02_2k_ema.safetensors"
+    }
+  },
+  "9": {
+    "class_type": "VOVRSampler",
+    "inputs": {
+      "model": [
+        "8",
+        0
+      ],
+      "latent": [
+        "5",
+        0
+      ],
+      "conditioning": [
+        "7",
+        0
+      ],
+      "seed": 0
+    }
+  },
+  "10": {
+    "class_type": "VOVRDecoderLoader",
+    "inputs": {
+      "model_name": "VOVR\\lrdec_4k_ema.safetensors"
+    }
+  },
+  "11": {
+    "class_type": "VOVRDecode",
+    "inputs": {
+      "decoder": [
+        "10",
+        0
+      ],
+      "latent": [
+        "9",
+        0
+      ],
+      "reference": [
+        "3",
+        0
+      ],
+      "tile_cache": true
+    }
+  },
+  "12": {
+    "class_type": "CreateVideo",
+    "inputs": {
+      "images": [
+        "11",
+        0
+      ],
+      "fps": [
+        "2",
+        2
+      ],
+      "audio": [
+        "2",
+        1
+      ]
+    }
+  },
+  "13": {
+    "class_type": "SaveVideo",
+    "inputs": {
+      "video": [
+        "12",
+        0
+      ],
+      "filename_prefix": "video/VOVR_Fast",
+      "format": "auto",
+      "format.codec": "auto"
+    }
+  }
+}

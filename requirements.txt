@@ -1,0 +1,2 @@
+timm>=1.0.0
+safetensors>=0.4.3

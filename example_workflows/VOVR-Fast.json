@@ -1,0 +1,875 @@
+{
+  "id": "f59fd97e-9f79-4a26-be45-615cd4c61285",
+  "revision": 0,
+  "last_node_id": 13,
+  "last_link_id": 16,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "LoadVideo",
+      "pos": [
+        0,
+        200
+      ],
+      "size": [
+        325,
+        355
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "file",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "file"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            1
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadVideo"
+      },
+      "widgets_values": [
+        "VOVR_demo_9frames.mp4",
+        "image"
+      ],
+      "color": "#28303c",
+      "bgcolor": "#394253"
+    },
+    {
+      "id": 2,
+      "type": "GetVideoComponents",
+      "pos": [
+        380,
+        200
+      ],
+      "size": [
+        250,
+        146
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [
+            2
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [
+            14
+          ],
+          "slot_index": 1
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "links": [
+            15
+          ],
+          "slot_index": 2
+        },
+        {
+          "name": "bit_depth",
+          "type": "COMBO",
+          "links": null,
+          "slot_index": 3
+        },
+        {
+          "name": "color_space",
+          "type": "COMBO",
+          "links": null,
+          "slot_index": 4
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "GetVideoComponents"
+      },
+      "widgets_values": [],
+      "color": "#28303c",
+      "bgcolor": "#394253"
+    },
+    {
+      "id": 3,
+      "type": "VOVRResize",
+      "pos": [
+        690,
+        205
+      ],
+      "size": [
+        250,
+        90
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 2
+        },
+        {
+          "name": "scale",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "scale"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [
+            4,
+            6,
+            12
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VOVRResize"
+      },
+      "widgets_values": [
+        2
+      ],
+      "color": "#493756",
+      "bgcolor": "#644a70"
+    },
+    {
+      "id": 4,
+      "type": "VOVREncoderLoader",
+      "pos": [
+        1020,
+        0
+      ],
+      "size": [
+        320,
+        85
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model_name",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "model_name"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "encoder",
+          "type": "VOVR_ENCODER",
+          "links": [
+            3
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VOVREncoderLoader"
+      },
+      "widgets_values": [
+        "VOVR\\tae_bi_ema.safetensors"
+      ],
+      "color": "#23354a",
+      "bgcolor": "#30455e"
+    },
+    {
+      "id": 5,
+      "type": "VOVREncode",
+      "pos": [
+        1400,
+        0
+      ],
+      "size": [
+        250,
+        85
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "encoder",
+          "type": "VOVR_ENCODER",
+          "link": 3
+        },
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "links": [
+            8
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VOVREncode"
+      },
+      "widgets_values": [],
+      "color": "#1c4138",
+      "bgcolor": "#2b534a"
+    },
+    {
+      "id": 6,
+      "type": "VOVRVisionLoader",
+      "pos": [
+        1020,
+        310
+      ],
+      "size": [
+        320,
+        85
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model_name",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "model_name"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "vision",
+          "type": "VOVR_VISION",
+          "links": [
+            5
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VOVRVisionLoader"
+      },
+      "widgets_values": [
+        "VOVR\\dinov2_vitb14.safetensors"
+      ],
+      "color": "#23354a",
+      "bgcolor": "#30455e"
+    },
+    {
+      "id": 7,
+      "type": "VOVRConditioning",
+      "pos": [
+        1400,
+        290
+      ],
+      "size": [
+        275,
+        166
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "vision",
+          "type": "VOVR_VISION",
+          "link": 5
+        },
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 6
+        },
+        {
+          "name": "tile_size",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "tile_size"
+          }
+        },
+        {
+          "name": "tile_overlap",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "tile_overlap"
+          }
+        },
+        {
+          "name": "batch_size",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "batch_size"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "links": [
+            9
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VOVRConditioning"
+      },
+      "widgets_values": [
+        512,
+        128,
+        4
+      ],
+      "color": "#1c4138",
+      "bgcolor": "#2b534a"
+    },
+    {
+      "id": 8,
+      "type": "VOVRModelLoader",
+      "pos": [
+        1400,
+        -190
+      ],
+      "size": [
+        340,
+        85
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model_name",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "model_name"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "dit",
+          "type": "VOVR_DIT",
+          "links": [
+            7
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VOVRModelLoader"
+      },
+      "widgets_values": [
+        "VOVR\\vovr_dit_g02_2k_ema.safetensors"
+      ],
+      "color": "#23354a",
+      "bgcolor": "#30455e"
+    },
+    {
+      "id": 9,
+      "type": "VOVRSampler",
+      "pos": [
+        1780,
+        0
+      ],
+      "size": [
+        290,
+        155
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "VOVR_DIT",
+          "link": 7
+        },
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "link": 8
+        },
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 9
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "seed"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "links": [
+            11
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VOVRSampler"
+      },
+      "widgets_values": [
+        0,
+        "fixed"
+      ],
+      "color": "#553b28",
+      "bgcolor": "#714d31"
+    },
+    {
+      "id": 10,
+      "type": "VOVRDecoderLoader",
+      "pos": [
+        1770,
+        330
+      ],
+      "size": [
+        330,
+        85
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model_name",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "model_name"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "decoder",
+          "type": "VOVR_DECODER",
+          "links": [
+            10
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VOVRDecoderLoader"
+      },
+      "widgets_values": [
+        "VOVR\\lrdec_4k_ema.safetensors"
+      ],
+      "color": "#23354a",
+      "bgcolor": "#30455e"
+    },
+    {
+      "id": 11,
+      "type": "VOVRDecode",
+      "pos": [
+        2180,
+        110
+      ],
+      "size": [
+        270,
+        135
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "decoder",
+          "type": "VOVR_DECODER",
+          "link": 10
+        },
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "link": 11
+        },
+        {
+          "name": "reference",
+          "type": "IMAGE",
+          "link": 12
+        },
+        {
+          "name": "tile_cache",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "tile_cache"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [
+            13
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VOVRDecode"
+      },
+      "widgets_values": [
+        true
+      ],
+      "color": "#1c4138",
+      "bgcolor": "#2b534a"
+    },
+    {
+      "id": 12,
+      "type": "CreateVideo",
+      "pos": [
+        2520,
+        140
+      ],
+      "size": [
+        285,
+        240
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 13
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 14
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "link": 15,
+          "widget": {
+            "name": "fps"
+          }
+        },
+        {
+          "name": "bit_depth",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "bit_depth"
+          }
+        },
+        {
+          "name": "color_space",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "color_space"
+          }
+        },
+        {
+          "name": "chroma_subsampling",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "chroma_subsampling"
+          }
+        },
+        {
+          "name": "codec",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "codec"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            16
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CreateVideo"
+      },
+      "widgets_values": [
+        12,
+        "auto",
+        "sRGB",
+        "auto",
+        "none"
+      ],
+      "color": "#28303c",
+      "bgcolor": "#394253"
+    },
+    {
+      "id": 13,
+      "type": "SaveVideo",
+      "pos": [
+        2870,
+        140
+      ],
+      "size": [
+        350,
+        410
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 16
+        },
+        {
+          "name": "filename_prefix",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "filename_prefix"
+          }
+        },
+        {
+          "name": "format",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "link": null,
+          "widget": {
+            "name": "format"
+          }
+        },
+        {
+          "name": "format.codec",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "link": null,
+          "widget": {
+            "name": "format.codec"
+          }
+        },
+        {
+          "name": "codec",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "link": null,
+          "widget": {
+            "name": "codec"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "links": null,
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SaveVideo"
+      },
+      "widgets_values": [
+        "video/VOVR_Fast",
+        "auto",
+        "auto",
+        "auto"
+      ],
+      "color": "#28303c",
+      "bgcolor": "#394253"
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "VIDEO"
+    ],
+    [
+      2,
+      2,
+      0,
+      3,
+      0,
+      "IMAGE"
+    ],
+    [
+      3,
+      4,
+      0,
+      5,
+      0,
+      "VOVR_ENCODER"
+    ],
+    [
+      4,
+      3,
+      0,
+      5,
+      1,
+      "IMAGE"
+    ],
+    [
+      5,
+      6,
+      0,
+      7,
+      0,
+      "VOVR_VISION"
+    ],
+    [
+      6,
+      3,
+      0,
+      7,
+      1,
+      "IMAGE"
+    ],
+    [
+      7,
+      8,
+      0,
+      9,
+      0,
+      "VOVR_DIT"
+    ],
+    [
+      8,
+      5,
+      0,
+      9,
+      1,
+      "LATENT"
+    ],
+    [
+      9,
+      7,
+      0,
+      9,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      10,
+      10,
+      0,
+      11,
+      0,
+      "VOVR_DECODER"
+    ],
+    [
+      11,
+      9,
+      0,
+      11,
+      1,
+      "LATENT"
+    ],
+    [
+      12,
+      3,
+      0,
+      11,
+      2,
+      "IMAGE"
+    ],
+    [
+      13,
+      11,
+      0,
+      12,
+      0,
+      "IMAGE"
+    ],
+    [
+      14,
+      2,
+      1,
+      12,
+      1,
+      "AUDIO"
+    ],
+    [
+      15,
+      2,
+      2,
+      12,
+      2,
+      "FLOAT"
+    ],
+    [
+      16,
+      12,
+      0,
+      13,
+      0,
+      "VIDEO"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.43,
+      "offset": [
+        100,
+        480
+      ]
+    }
+  },
+  "version": 0.4
+}
