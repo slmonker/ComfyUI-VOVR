@@ -1,8 +1,17 @@
 # ComfyUI-VOVR
 
-AIwood 的 ComfyUI V3 节点，用于 [VOVR-Fast](https://github.com/PolyU-VCLab/VOVR) 视频修复与超分。支持 1× 原尺寸修复、2× / 4× 放大、LRDec 快速解码和 FC-VAE 完整解码。
+[简体中文](#安装) · [English guide](#english-guide)
 
-**[Example Workflow · 示例工作流](example_workflows/VOVR-Fast-example.json)** · **[模型下载 · 夸克网盘](https://pan.quark.cn/s/5e3cc6d18182)**
+用 AIwood 的 9 个 ComfyUI V3 节点修复视频。选择 **1×** 保留原始分辨率，或选择 **2× / 4×** 放大画面。[VOVR-Fast](https://github.com/PolyU-VCLab/VOVR) 从输入视频提取视觉条件，一步完成采样，无需文本提示词。
+
+**Restore video at its original resolution or upscale it by 2× or 4×.** AIwood’s nine ComfyUI V3 nodes use VOVR-Fast to restore video in a single sampling step. The input frames guide the model, so no text prompt is needed.
+
+**[示例工作流 · Example workflow](example_workflows/VOVR-Fast-example.json)** · **[模型下载 · Model download on Quark](https://pan.quark.cn/s/5e3cc6d18182)**
+
+| 解码器 / Decoder | 使用建议 | When to use it |
+| --- | --- | --- |
+| LRDec | 快速预览。将缩放后的帧接到 `reference`，默认开启分块缓存。 | For quick previews, connect the resized frames to `reference`. Tile caching is enabled by default. |
+| FC-VAE | 精细解码，速度较慢。可与 LRDec 共用采样结果。 | For finer detail, use the slower full decoder. Both decoders can share the same sampled latent. |
 
 ## Example Workflow
 
@@ -73,3 +82,71 @@ ComfyUI/models/
 ## 来源
 
 基于 PolyU-VCLab 的 [VOVR: Effective Vision-Only Video Restoration](https://github.com/PolyU-VCLab/VOVR/tree/c4120e381cb6dd20ad48749c9ff01fef6b6e1d67) 发布版及 [Meta DINOv2](https://github.com/facebookresearch/dinov2)。保留原作者署名。适配内容包括 ComfyUI 模型管理、SDPA、分块参考帧缓存和独立节点。只实现 Fast 路线，不含论文光流版。第三方代码和模型的使用遵循各自授权条件。
+
+## English guide
+
+### Installation
+
+Use ComfyUI with the V3 node API, CUDA-enabled PyTorch and an NVIDIA GPU with native BF16 support. The plugin was tested on Windows with ComfyUI 0.50.0 and an RTX 5090 D.
+
+For Windows portable, open PowerShell in the directory containing both `ComfyUI` and `python_embeded`:
+
+```powershell
+git clone https://github.com/slmonker/ComfyUI-VOVR.git ComfyUI/custom_nodes/ComfyUI-VOVR
+.\python_embeded\python.exe -m pip install -r .\ComfyUI\custom_nodes\ComfyUI-VOVR\requirements.txt
+```
+
+For other installations, clone the repository into `ComfyUI/custom_nodes/ComfyUI-VOVR` and install [requirements.txt](requirements.txt) with the Python interpreter that runs ComfyUI.
+
+### Model files
+
+[Download weights on Quark](https://pan.quark.cn/s/5e3cc6d18182). If you have the converted Safetensors files, place them as shown below and skip conversion. Keep the filenames unchanged so the loaders can find them.
+
+```text
+ComfyUI/models/
+├── diffusion_models/VOVR/
+│   └── vovr_dit_g02_2k_ema.safetensors
+├── vae/VOVR/
+│   ├── tae_bi_ema.safetensors
+│   ├── lrdec_4k_ema.safetensors
+│   └── fcvae_ema.safetensors
+└── clip_vision/VOVR/
+    └── dinov2_vitb14.safetensors
+```
+
+Restart ComfyUI and search for `VOVR`. If a dropdown is empty, check the file path and name. If your operating system uses a different path separator, reselect the files in all four loaders.
+
+### Convert the original checkpoints
+
+Alternatively, place the following five files directly in an `original` folder next to `ComfyUI` and `python_embeded`:
+
+- [VOVR release on Hugging Face](https://huggingface.co/VCLab-PolyU/VOVR/tree/main/release): `dit_g02_2k_ema.pt`, `tae_bi_ema.pt`, `lrdec_4k_ema.pt` and `fcvae_ema.pt`.
+- [Meta DINOv2 ViT-B/14](https://dl.fbaipublicfiles.com/dinov2/dinov2_vitb14/dinov2_vitb14_pretrain.pth): `dinov2_vitb14_pretrain.pth`.
+
+Use Python 3.11 or later to run the [converter](tools/convert.py). For Windows portable, run this in the same PowerShell window:
+
+```powershell
+.\python_embeded\python.exe .\ComfyUI\custom_nodes\ComfyUI-VOVR\tools\convert.py .\original .\ComfyUI\models
+```
+
+The converter checks source SHA-256 hashes, preserves precision and verifies each tensor byte for byte. Existing output files are checked without being overwritten. If you see `Missing:`, add the named file and rerun the command. The original and converted sets each require about 6.87 GB.
+
+### Choose a workflow
+
+- **[VOVR-Fast-example.json](example_workflows/VOVR-Fast-example.json)** uses [ComfyUI-VideoHelperSuite](https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite) for `VHS_LoadVideo` and `VHS_VideoInfo`. Install the extension, drag the JSON onto the canvas and replace `480.mp4` with your clip. The defaults are 2× and FC-VAE.
+- **[VOVR-Fast.json](example_workflows/VOVR-Fast.json)** uses built-in ComfyUI video nodes. Select a clip in **Load Video**. VideoHelperSuite is optional for this workflow.
+- **[API example](tools/VOVR-Fast.api.json):** replace the example filename with a video from your ComfyUI input folder before submitting the prompt.
+
+### Restore a video
+
+1. Set **VOVR Resize** to `1` to keep the original size, or `2` or `4` to upscale. Feed the same resized frames into **VOVR VAE Encode**, **VOVR DINOv2 Conditioning** and the decoder’s `reference` input.
+2. Use **VOVR Load Encoder** and **VOVR Load DINOv2** to supply the encoder and vision models. Start with a tile size of 512 and overlap of 128 in output pixels. If VRAM runs low, try a DINO batch size of 1.
+3. Connect **VOVR Load DiT** to **VOVR Sampler**. The dedicated sampler handles one-step restoration and temporal caching. Use it in place of KSampler.
+4. In **VOVR Load Decoder**, choose `lrdec_4k_ema.safetensors` for previews or `fcvae_ema.safetensors` for a full decode. LRDec requires `reference` and enables `tile_cache` by default. FC-VAE ignores this input. Keep the seed fixed to reuse cached sampling results when switching decoders.
+5. **VOVR VAE Decode** returns the restored frames. The example routes audio and frame rate separately into **Create Video**, then writes the result with **Save Video**.
+
+Start with a short clip. Tiling and streaming reduce peak GPU memory, but the full frame batches, visual features and output still use system memory. Keep frames in chronological order and preserve temporal metadata in `LATENT` and `CONDITIONING`.
+
+### Credits
+
+Based on [VOVR-Fast by PolyU-VCLab](https://github.com/PolyU-VCLab/VOVR/tree/c4120e381cb6dd20ad48749c9ff01fef6b6e1d67) and [Meta DINOv2](https://github.com/facebookresearch/dinov2). The integration adds ComfyUI model management, SDPA and tiled reference caching. It supports the Fast release only. The paper’s optical-flow version is not included. Third-party code and weights remain subject to their respective terms.
