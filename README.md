@@ -2,7 +2,17 @@
 
 AIwood 的 ComfyUI V3 节点，用于 [VOVR-Fast](https://github.com/PolyU-VCLab/VOVR) 视频修复与超分。支持 1× 原尺寸修复、2× / 4× 放大、LRDec 快速解码和 FC-VAE 完整解码。
 
-[画布工作流](example_workflows/VOVR-Fast.json) · [API 示例](tools/VOVR-Fast.api.json) · [转换工具](tools/convert.py) · [上游模型](https://huggingface.co/VCLab-PolyU/VOVR/tree/main/release)
+**[Example Workflow · 示例工作流](example_workflows/VOVR-Fast-example.json)** · **[模型下载 · 夸克网盘](https://pan.quark.cn/s/5e3cc6d18182)**
+
+## Example Workflow
+
+[下载 VOVR-Fast-example.json](https://github.com/slmonker/ComfyUI-VOVR/raw/refs/heads/main/example_workflows/VOVR-Fast-example.json) 后拖入 ComfyUI。这个示例默认使用 **2× 放大、FC-VAE 解码**，空间分块为 512，重叠为 128。
+
+1. 在 ComfyUI Manager 安装 [ComfyUI-VideoHelperSuite](https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite)，提供 `VHS_LoadVideo` 和 `VHS_VideoInfo` 两个节点。
+2. 在视频加载节点中把 `480.mp4` 换成自己的视频。按下方目录放置模型，检查四个加载节点的文件名。
+3. 运行工作流。需要更快的预览时，可在 **VOVR Load Decoder** 切换到 `lrdec_4k_ema.safetensors`。
+
+其他示例：[原生视频节点版（无需 VHS）](example_workflows/VOVR-Fast.json) · [API 示例](tools/VOVR-Fast.api.json) · [转换工具](tools/convert.py) · [上游模型](https://huggingface.co/VCLab-PolyU/VOVR/tree/main/release)
 
 ## 安装
 
@@ -17,7 +27,9 @@ git clone https://github.com/slmonker/ComfyUI-VOVR.git ComfyUI/custom_nodes/Comf
 
 其他环境请将仓库克隆进 `ComfyUI/custom_nodes`，用运行 ComfyUI 的 Python 安装依赖。准备权重后重启 ComfyUI，搜索 `VOVR`。
 
-## 模型
+## 模型下载与放置
+
+**[夸克网盘下载模型](https://pan.quark.cn/s/5e3cc6d18182)**。如果下载的是下列 `.safetensors` 文件，可以直接放入对应目录，跳过原始权重转换步骤。
 
 仓库不含模型。已有转换好的 Safetensors 时按以下结构放置，保留文件名：
 
@@ -46,7 +58,7 @@ ComfyUI/models/
 
 转换工具校验已知版本的 SHA-256，提取 EMA，保留原始精度并核对每个张量。遇到 `Missing:` 请补齐对应的原始文件。若已有同名目标文件，工具只校验，不覆盖。原件和转换后的文件各约 6.87 GB。
 
-## 使用
+## 使用原生视频节点版
 
 拖入 [VOVR-Fast.json](example_workflows/VOVR-Fast.json)，在 **Load Video** 里选自己的视频，替换示例占位文件。若路径分隔符与系统不一致，请在四个加载节点重新选择模型。API 示例也需要替换输入文件名。
 

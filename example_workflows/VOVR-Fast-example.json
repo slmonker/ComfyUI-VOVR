@@ -1,0 +1,863 @@
+{
+  "id": "f59fd97e-9f79-4a26-be45-615cd4c61285",
+  "revision": 0,
+  "last_node_id": 20,
+  "last_link_id": 29,
+  "nodes": [
+    {
+      "id": 3,
+      "type": "VOVRResize",
+      "pos": [
+        710,
+        200
+      ],
+      "size": [
+        242.49999999999997,
+        85.00000000000001
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VOVRResize"
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 17
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            4,
+            6,
+            12
+          ]
+        }
+      ],
+      "widgets_values": [
+        2
+      ],
+      "widgets_values_named": {
+        "scale": 2
+      },
+      "color": "#493756",
+      "bgcolor": "#644a70"
+    },
+    {
+      "id": 4,
+      "type": "VOVREncoderLoader",
+      "pos": [
+        1020,
+        361
+      ],
+      "size": [
+        320,
+        85
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VOVREncoderLoader"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "encoder",
+          "type": "VOVR_ENCODER",
+          "slot_index": 0,
+          "links": [
+            3
+          ]
+        }
+      ],
+      "widgets_values": [
+        "VOVR\\tae_bi_ema.safetensors"
+      ],
+      "widgets_values_named": {
+        "model_name": "VOVR\\tae_bi_ema.safetensors"
+      },
+      "color": "#23354a",
+      "bgcolor": "#30455e"
+    },
+    {
+      "id": 5,
+      "type": "VOVREncode",
+      "pos": [
+        1401.2802901769392,
+        200
+      ],
+      "size": [
+        273.7197098230609,
+        84.99999999999997
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VOVREncode"
+      },
+      "inputs": [
+        {
+          "name": "encoder",
+          "type": "VOVR_ENCODER",
+          "link": 3
+        },
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            8
+          ]
+        }
+      ],
+      "color": "#1c4138",
+      "bgcolor": "#2b534a"
+    },
+    {
+      "id": 6,
+      "type": "VOVRVisionLoader",
+      "pos": [
+        1020,
+        522
+      ],
+      "size": [
+        320,
+        85
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VOVRVisionLoader"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "vision",
+          "type": "VOVR_VISION",
+          "slot_index": 0,
+          "links": [
+            5
+          ]
+        }
+      ],
+      "widgets_values": [
+        "VOVR\\dinov2_vitb14.safetensors"
+      ],
+      "widgets_values_named": {
+        "model_name": "VOVR\\dinov2_vitb14.safetensors"
+      },
+      "color": "#23354a",
+      "bgcolor": "#30455e"
+    },
+    {
+      "id": 7,
+      "type": "VOVRConditioning",
+      "pos": [
+        1400,
+        331
+      ],
+      "size": [
+        275,
+        166
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VOVRConditioning"
+      },
+      "inputs": [
+        {
+          "name": "vision",
+          "type": "VOVR_VISION",
+          "link": 5
+        },
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 6
+        }
+      ],
+      "outputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            9
+          ]
+        }
+      ],
+      "widgets_values": [
+        512,
+        128,
+        4
+      ],
+      "widgets_values_named": {
+        "tile_size": 512,
+        "tile_overlap": 128,
+        "batch_size": 4
+      },
+      "color": "#1c4138",
+      "bgcolor": "#2b534a"
+    },
+    {
+      "id": 8,
+      "type": "VOVRModelLoader",
+      "pos": [
+        1020,
+        200
+      ],
+      "size": [
+        320,
+        85
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VOVRModelLoader"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "dit",
+          "type": "VOVR_DIT",
+          "slot_index": 0,
+          "links": [
+            7
+          ]
+        }
+      ],
+      "widgets_values": [
+        "VOVR\\vovr_dit_g02_2k_ema.safetensors"
+      ],
+      "widgets_values_named": {
+        "model_name": "VOVR\\vovr_dit_g02_2k_ema.safetensors"
+      },
+      "color": "#23354a",
+      "bgcolor": "#30455e"
+    },
+    {
+      "id": 9,
+      "type": "VOVRSampler",
+      "pos": [
+        1712.5605803538783,
+        200
+      ],
+      "size": [
+        290,
+        155
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VOVRSampler"
+      },
+      "inputs": [
+        {
+          "name": "model",
+          "type": "VOVR_DIT",
+          "link": 7
+        },
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "link": 8
+        },
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 9
+        }
+      ],
+      "outputs": [
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            11
+          ]
+        }
+      ],
+      "widgets_values": [
+        0,
+        "fixed"
+      ],
+      "widgets_values_named": {
+        "seed": 0,
+        "control_after_generate": "fixed"
+      },
+      "color": "#553b28",
+      "bgcolor": "#714d31"
+    },
+    {
+      "id": 10,
+      "type": "VOVRDecoderLoader",
+      "pos": [
+        1020,
+        683
+      ],
+      "size": [
+        308.12499999999994,
+        85.00000000000001
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VOVRDecoderLoader"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "decoder",
+          "type": "VOVR_DECODER",
+          "slot_index": 0,
+          "links": [
+            10
+          ]
+        }
+      ],
+      "widgets_values": [
+        "VOVR\\fcvae_ema.safetensors"
+      ],
+      "widgets_values_named": {
+        "model_name": "VOVR\\fcvae_ema.safetensors"
+      },
+      "color": "#23354a",
+      "bgcolor": "#30455e"
+    },
+    {
+      "id": 11,
+      "type": "VOVRDecode",
+      "pos": [
+        2040.1211607077566,
+        200
+      ],
+      "size": [
+        270,
+        100
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VOVRDecode"
+      },
+      "inputs": [
+        {
+          "name": "decoder",
+          "type": "VOVR_DECODER",
+          "link": 10
+        },
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "link": 11
+        },
+        {
+          "name": "reference",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 12
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            13
+          ]
+        }
+      ],
+      "widgets_values": [
+        true
+      ],
+      "widgets_values_named": {
+        "tile_cache": true
+      },
+      "color": "#1c4138",
+      "bgcolor": "#2b534a"
+    },
+    {
+      "id": 12,
+      "type": "CreateVideo",
+      "pos": [
+        2347.681741061635,
+        190.88994315297066
+      ],
+      "size": [
+        285,
+        240
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.50.0",
+        "Node name for S&R": "CreateVideo"
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 13
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "widget": {
+            "name": "fps"
+          },
+          "link": 20
+        },
+        {
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": 19
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "slot_index": 0,
+          "links": [
+            16
+          ]
+        }
+      ],
+      "widgets_values": [
+        12,
+        "auto",
+        "sRGB",
+        "auto",
+        "none"
+      ],
+      "widgets_values_named": {
+        "fps": 12,
+        "bit_depth": "auto",
+        "color_space": "sRGB",
+        "chroma_subsampling": "auto",
+        "codec": "none"
+      },
+      "color": "#28303c",
+      "bgcolor": "#394253"
+    },
+    {
+      "id": 13,
+      "type": "SaveVideo",
+      "pos": [
+        2670.2423214155133,
+        190.88994315297066
+      ],
+      "size": [
+        955.3393520167792,
+        672.0000318656832
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.50.0",
+        "Node name for S&R": "SaveVideo"
+      },
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 16
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "slot_index": 0,
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "video/VOVR_Fast",
+        "auto",
+        "auto",
+        "auto"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "video/VOVR_Fast",
+        "format": "auto",
+        "format.codec": "auto",
+        "codec": "auto"
+      },
+      "color": "#28303c",
+      "bgcolor": "#394253"
+    },
+    {
+      "id": 14,
+      "type": "VHS_LoadVideo",
+      "pos": [
+        388,
+        200
+      ],
+      "size": [
+        262.6123853090374,
+        460.0630284619756
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfyui-videohelpersuite",
+        "ver": "1.7.9",
+        "Node name for S&R": "VHS_LoadVideo"
+      },
+      "inputs": [
+        {
+          "name": "meta_batch",
+          "shape": 7,
+          "type": "VHS_BatchManager",
+          "link": null
+        },
+        {
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            17
+          ]
+        },
+        {
+          "name": "frame_count",
+          "type": "INT",
+          "links": null
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [
+            19
+          ]
+        },
+        {
+          "name": "video_info",
+          "type": "VHS_VIDEOINFO",
+          "links": [
+            18
+          ]
+        }
+      ],
+      "widgets_values": {
+        "video": "480.mp4",
+        "force_rate": 0,
+        "custom_width": 0,
+        "custom_height": 0,
+        "frame_load_cap": 0,
+        "skip_first_frames": 0,
+        "select_every_nth": 1,
+        "format": "AnimateDiff",
+        "choose video to upload": "image",
+        "videopreview": {
+          "hidden": false,
+          "paused": false,
+          "params": {
+            "filename": "480.mp4",
+            "type": "input",
+            "format": "video/mp4",
+            "force_rate": 0,
+            "custom_width": 0,
+            "custom_height": 0,
+            "frame_load_cap": 0,
+            "skip_first_frames": 0,
+            "select_every_nth": 1
+          }
+        }
+      },
+      "widgets_values_named": {
+        "video": "480.mp4",
+        "force_rate": 0,
+        "custom_width": 0,
+        "custom_height": 0,
+        "frame_load_cap": 0,
+        "skip_first_frames": 0,
+        "select_every_nth": 1,
+        "format": "AnimateDiff",
+        "choose video to upload": "image",
+        "videopreview": {
+          "hidden": false,
+          "paused": false,
+          "params": {
+            "filename": "480.mp4",
+            "type": "input",
+            "format": "video/mp4",
+            "force_rate": 0,
+            "custom_width": 0,
+            "custom_height": 0,
+            "frame_load_cap": 0,
+            "skip_first_frames": 0,
+            "select_every_nth": 1
+          }
+        }
+      }
+    },
+    {
+      "id": 15,
+      "type": "VHS_VideoInfo",
+      "pos": [
+        717.5,
+        393
+      ],
+      "size": [
+        234.931640625,
+        206
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfyui-videohelpersuite",
+        "ver": "1.7.9",
+        "Node name for S&R": "VHS_VideoInfo"
+      },
+      "inputs": [
+        {
+          "name": "video_info",
+          "type": "VHS_VIDEOINFO",
+          "link": 18
+        }
+      ],
+      "outputs": [
+        {
+          "name": "source_fps🟨",
+          "type": "FLOAT",
+          "links": null
+        },
+        {
+          "name": "source_frame_count🟨",
+          "type": "INT",
+          "links": null
+        },
+        {
+          "name": "source_duration🟨",
+          "type": "FLOAT",
+          "links": null
+        },
+        {
+          "name": "source_width🟨",
+          "type": "INT",
+          "links": null
+        },
+        {
+          "name": "source_height🟨",
+          "type": "INT",
+          "links": null
+        },
+        {
+          "name": "loaded_fps🟦",
+          "type": "FLOAT",
+          "links": [
+            20
+          ]
+        },
+        {
+          "name": "loaded_frame_count🟦",
+          "type": "INT",
+          "links": null
+        },
+        {
+          "name": "loaded_duration🟦",
+          "type": "FLOAT",
+          "links": null
+        },
+        {
+          "name": "loaded_width🟦",
+          "type": "INT",
+          "links": null
+        },
+        {
+          "name": "loaded_height🟦",
+          "type": "INT",
+          "links": null
+        }
+      ],
+      "widgets_values": {}
+    }
+  ],
+  "links": [
+    [
+      3,
+      4,
+      0,
+      5,
+      0,
+      "VOVR_ENCODER"
+    ],
+    [
+      4,
+      3,
+      0,
+      5,
+      1,
+      "IMAGE"
+    ],
+    [
+      5,
+      6,
+      0,
+      7,
+      0,
+      "VOVR_VISION"
+    ],
+    [
+      6,
+      3,
+      0,
+      7,
+      1,
+      "IMAGE"
+    ],
+    [
+      7,
+      8,
+      0,
+      9,
+      0,
+      "VOVR_DIT"
+    ],
+    [
+      8,
+      5,
+      0,
+      9,
+      1,
+      "LATENT"
+    ],
+    [
+      9,
+      7,
+      0,
+      9,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      10,
+      10,
+      0,
+      11,
+      0,
+      "VOVR_DECODER"
+    ],
+    [
+      11,
+      9,
+      0,
+      11,
+      1,
+      "LATENT"
+    ],
+    [
+      12,
+      3,
+      0,
+      11,
+      2,
+      "IMAGE"
+    ],
+    [
+      13,
+      11,
+      0,
+      12,
+      0,
+      "IMAGE"
+    ],
+    [
+      17,
+      14,
+      0,
+      3,
+      0,
+      "IMAGE"
+    ],
+    [
+      18,
+      14,
+      3,
+      15,
+      0,
+      "VHS_VIDEOINFO"
+    ],
+    [
+      19,
+      14,
+      2,
+      12,
+      2,
+      "AUDIO"
+    ],
+    [
+      20,
+      15,
+      5,
+      12,
+      1,
+      "FLOAT"
+    ],
+    [
+      16,
+      12,
+      0,
+      13,
+      0,
+      "VIDEO"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.8390545288824027,
+      "offset": [
+        52.37643659948805,
+        261.5534427774863
+      ]
+    },
+    "frontendVersion": "1.62.3",
+    "VHS_latentpreview": true,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true
+  },
+  "version": 0.4
+}
