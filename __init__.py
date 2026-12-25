@@ -12,13 +12,20 @@ def loader(role, node_id, title, port):
     class Loader(io.ComfyNode):
         @classmethod
         def define_schema(cls):
+            inputs = [io.Combo.Input('model_name', options=weights.choices(role))]
+            if role == 'dit':
+                inputs.append(io.Combo.Input(
+                    'precision', options=['fp32', 'bf16', 'int8'], default='fp32', optional=True,
+                    tooltip='DiT weight storage. fp32 keeps the original weights. '
+                            'bf16 and int8 reduce memory use. int8 dequantizes per layer.',
+                ))
             return io.Schema(node_id=node_id,display_name=title,category='VOVR/loaders',
-                inputs=[io.Combo.Input('model_name',options=weights.choices(role))],
+                inputs=inputs,
                 outputs=[port.Output(display_name=role)])
 
         @classmethod
-        def execute(cls, model_name):
-            return io.NodeOutput(weights.load(role,model_name))
+        def execute(cls, model_name, precision='fp32'):
+            return io.NodeOutput(weights.load(role, model_name, precision))
     Loader.__name__ = node_id
     Loader.__qualname__ = node_id
     return Loader

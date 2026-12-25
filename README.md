@@ -79,6 +79,15 @@ ComfyUI/models/
 
 输入为按时间排列的 RGB 帧。建议先用短片试跑。分块和流式编解码仍需要内存容纳整批输入、条件和输出。模型端口为专用类型；`IMAGE`、`LATENT` 和 `CONDITIONING` 使用标准容器，请保留时序元数据。
 
+### 可选的 DiT 权重精度
+
+在 **VOVR Load DiT** 中选择 `precision`。默认的 `fp32` 保留原始权重。旧工作流和省略此字段的 API 请求保持原有行为。无需下载额外的模型。
+
+- `bf16` 将 Transformer 块中线性层的基础权重和 LoRA 分支转为 BF16。
+- `int8` 按输出通道对基础权重做对称量化，LoRA 分支保留 BF16。运行时逐层反量化，可能比 `bf16` 慢。
+
+转换在加载时进行，不改写磁盘文件。三种模式都需要支持 BF16 的 CUDA 设备。API 示例中可将节点 8 的 `inputs.precision` 设为 `"int8"`。
+
 ## 来源
 
 基于 PolyU-VCLab 的 [VOVR: Effective Vision-Only Video Restoration](https://github.com/PolyU-VCLab/VOVR/tree/c4120e381cb6dd20ad48749c9ff01fef6b6e1d67) 发布版及 [Meta DINOv2](https://github.com/facebookresearch/dinov2)。保留原作者署名。适配内容包括 ComfyUI 模型管理、SDPA、分块参考帧缓存和独立节点。只实现 Fast 路线，不含论文光流版。第三方代码和模型的使用遵循各自授权条件。
@@ -146,6 +155,15 @@ The converter checks source SHA-256 hashes, preserves precision and verifies eac
 5. **VOVR VAE Decode** returns the restored frames. The example routes audio and frame rate separately into **Create Video**, then writes the result with **Save Video**.
 
 Start with a short clip. Tiling and streaming reduce peak GPU memory, but the full frame batches, visual features and output still use system memory. Keep frames in chronological order and preserve temporal metadata in `LATENT` and `CONDITIONING`.
+
+### Optional DiT weight precision
+
+Select `precision` in **VOVR Load DiT**. The default `fp32` keeps the original weights. Existing workflows and API requests that omit this field keep their previous behavior. All modes use the same checkpoint.
+
+- `bf16` casts the base linear layers and LoRA branches in the transformer blocks to BF16.
+- `int8` stores the base weights as symmetric INT8 per output channel and keeps LoRA branches in BF16. Per-layer dequantization can make this slower than `bf16`.
+
+Conversion runs at load time and leaves the file on disk unchanged. All modes still require a CUDA device with BF16 support. To try INT8 in the API example, set `inputs.precision` on node 8 to `"int8"`.
 
 ### Credits
 

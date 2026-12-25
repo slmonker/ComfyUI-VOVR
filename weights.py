@@ -8,6 +8,7 @@ import folder_paths
 import comfy.model_management as mm
 from comfy.model_patcher import ModelPatcher
 from comfy.utils import load_torch_file
+from .quant import set_dit_precision
 from .backbones.wan_vsr_dit import WanVSRModel
 from .backbones.lora_utils import inject_lora_into_wanmodel
 from .backbones.tae_bi import TAEBi
@@ -47,7 +48,7 @@ class DinoFeatures(nn.Module):
         return self.blocks(x)[:,1:]
 
 
-def load(role, name):
+def load(role, name, precision='fp32'):
     if name not in choices(role):
         raise ValueError(f'No compatible VOVR {role} file: {name}. See README.md.')
     path = folder_paths.get_full_path_or_raise(SOURCES[role][0],name)
@@ -77,6 +78,8 @@ def load(role, name):
                     if prefix+param in sd:
                         sd[prefix+'base.'+param] = sd.pop(prefix+param)
     model.load_state_dict(sd,strict=True,assign=True)
+    if role == 'dit':
+        set_dit_precision(model, precision)
     model.eval().requires_grad_(False)
     return ModelPatcher(model,load_device=mm.get_torch_device(),offload_device=torch.device('cpu'))
 
