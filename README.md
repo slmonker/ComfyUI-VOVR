@@ -6,7 +6,7 @@
 
 **Restore video at its original resolution or upscale it by 2× or 4×.** AIwood’s nine ComfyUI V3 nodes use VOVR-Fast to restore video in a single sampling step. The input frames guide the model, so no text prompt is needed.
 
-**[示例工作流 · Example workflow](example_workflows/VOVR-Fast-example.json)** · **[模型下载 · Model download on Quark](https://pan.quark.cn/s/5e3cc6d18182)**
+**[示例工作流 · Example workflow](example_workflows/VOVR-Fast-example.json)** · **[模型下载 · Model download：ModelScope（推荐）](https://modelscope.cn/models/slmonker/VOVR-ComfyUI)** · **[夸克网盘 · Quark](https://pan.quark.cn/s/5e3cc6d18182)**
 
 | 解码器 / Decoder | 使用建议 | When to use it |
 | --- | --- | --- |
@@ -38,7 +38,7 @@ git clone https://github.com/slmonker/ComfyUI-VOVR.git ComfyUI/custom_nodes/Comf
 
 ## 模型下载与放置
 
-**[夸克网盘下载模型](https://pan.quark.cn/s/5e3cc6d18182)**。如果下载的是下列 `.safetensors` 文件，可以直接放入对应目录，跳过原始权重转换步骤。
+**[魔搭 ModelScope 下载模型（推荐）](https://modelscope.cn/models/slmonker/VOVR-ComfyUI)** · **[夸克网盘下载（备用）](https://pan.quark.cn/s/5e3cc6d18182)**。如果下载的是下列 `.safetensors` 文件，可以直接放入对应目录，跳过原始权重转换步骤。
 
 仓库不含模型。已有转换好的 Safetensors 时按以下结构放置，保留文件名：
 
@@ -100,7 +100,7 @@ For other installations, clone the repository into `ComfyUI/custom_nodes/ComfyUI
 
 ### Model files
 
-[Download weights on Quark](https://pan.quark.cn/s/5e3cc6d18182). If you have the converted Safetensors files, place them as shown below and skip conversion. Keep the filenames unchanged so the loaders can find them.
+[Download weights on ModelScope (recommended)](https://modelscope.cn/models/slmonker/VOVR-ComfyUI) · [Quark mirror](https://pan.quark.cn/s/5e3cc6d18182). If you have the converted Safetensors files, place them as shown below and skip conversion. Keep the filenames unchanged so the loaders can find them.
 
 ```text
 ComfyUI/models/
